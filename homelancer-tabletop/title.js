@@ -19,7 +19,7 @@ const css = document.createElement('style'); css.textContent = `
 #hltitle nav button:active{filter:brightness(1.25)}
 @keyframes hlin{from{transform:scale(1.14)}}
 @media(orientation:landscape){#hltitle .pic{background-size:min(62vw,150vh) auto;background-position:0 22%}#hltitle .low{inset:0;background:linear-gradient(90deg,transparent 34%,#070a1c 61%)}#hltitle .in{left:auto;width:min(46vw,520px);justify-content:center;gap:5vh}#hltitle h1{width:100%;font-size:clamp(20px,3.4vw,34px)}}
-@media(orientation:landscape) and (max-height:480px){#hltitle .in{gap:2vh;padding-top:8px;padding-bottom:8px}#hltitle h1{width:min(100%,300px)}#hltitle nav{gap:4px}#hltitle nav button,#hltitle nav .g{min-height:50px;font-size:18px}#hltitle nav button:has(small){min-height:58px}}
+@media(orientation:landscape) and (max-height:480px){#hltitle .in{gap:2vh;padding-top:8px;padding-bottom:8px}#hltitle h1{width:min(100%,300px);font-size:23px}#hltitle h1 small{font-size:12px;margin-top:0}#hltitle nav{gap:4px}#hltitle nav button,#hltitle nav .g{min-height:50px;font-size:18px}#hltitle nav button:has(small){min-height:58px}}
 @media(prefers-reduced-motion:reduce){#hltitle .pic{animation:none}}`;
 document.head.append(css);
 // again: what the page you're on should do when you pick it (New game). Without it, picking it just closes the menu
