@@ -13,6 +13,7 @@ The helper from My Echo Vision, with her free brain, as one file any game page c
 | `facts()` | The rules as text, one topic a line, starting with a heading ("Mining. Fly into..."). Without the brain she answers from these lines |
 | `state()` | One paragraph: what the player has and what's on screen. Leave out anything that should stay secret |
 | `coach()` | The next step: `{ id, text, sel }`. `sel` is the button to light up. `null` hides it, `undefined` waits. Also the tutorial |
+| `repo` | Where the code lives, for the first line of a problem report |
 | `finish()` | Text when the tutorial is over, else `null` |
 | `places`, `show(id)` | Places she can point at (or a function that gives them fresh), and how to show one |
 | `persona`, `hello`, `welcome`, `ask` | Who she is in this game, her first words, quick questions |
