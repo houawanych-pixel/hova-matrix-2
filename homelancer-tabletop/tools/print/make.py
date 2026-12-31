@@ -1,7 +1,7 @@
 # Draw the print-and-play cards: python3 tools/print/make.py [set ...]
 import sys, json, importlib
 import kit
-MODS = ['battle', 'missions', 'stars']
+MODS = ['battle', 'missions', 'stars', 'planets', 'tiles', 'crew']
 only = sys.argv[1:]
 for m in MODS:
     if not only or m in only: importlib.import_module(m).make()
