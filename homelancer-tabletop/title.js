@@ -19,6 +19,7 @@ const css = document.createElement('style'); css.textContent = `
 #hltitle nav button:active{filter:brightness(1.25)}
 @keyframes hlin{from{transform:scale(1.14)}}
 @media(orientation:landscape){#hltitle .pic{background-size:min(62vw,150vh) auto;background-position:0 22%}#hltitle .low{inset:0;background:linear-gradient(90deg,transparent 34%,#070a1c 61%)}#hltitle .in{left:auto;width:min(46vw,520px);justify-content:center;gap:5vh}#hltitle h1{width:100%;font-size:clamp(20px,3.4vw,34px)}}
+@media(orientation:landscape) and (max-height:480px){#hltitle .in{gap:2vh;padding-top:8px;padding-bottom:8px}#hltitle h1{width:min(100%,300px)}#hltitle nav{gap:4px}#hltitle nav button,#hltitle nav .g{min-height:50px;font-size:18px}#hltitle nav button:has(small){min-height:58px}}
 @media(prefers-reduced-motion:reduce){#hltitle .pic{animation:none}}`;
 document.head.append(css);
 // again: what the page you're on should do when you pick it (New game). Without it, picking it just closes the menu
@@ -26,7 +27,7 @@ function show(again) {
 if (document.getElementById('hltitle')) return;
 const kept = { board: '', camp: '' }; try { const c = JSON.parse(localStorage.getItem('hl-tabletop-campaign') || 'null'), g = c; if (g && g.name) kept.camp = 'Saved: ' + g.name + ', day ' + g.day; } catch (e) { /* no save */ } try { const c = JSON.parse(localStorage.getItem('hl-tabletop-solara') || 'null'), g = c && c.g && JSON.parse(c.g); if (g && g.round) kept.board = 'Saved: round ' + g.round; } catch (e) { /* no save */ }
 const line = t => t ? '<small>' + String(t).replace(/[<&]/g, '') + '</small>' : '', d = document.createElement('dialog'), path = location.pathname; d.id = 'hltitle'; d.setAttribute('aria-label', 'Homelancer Tabletop');
-d.innerHTML = '<div class="pic"></div><div class="low"></div><div class="in"><h1>HOMELANCER<small>Tabletop</small></h1><nav><button class="g" data-go="play/">Board game' + line(kept.board) + '</button><button data-go="campaign/play/">Campaign' + line(kept.camp) + '</button><button data-go="">Explore the board</button></nav></div>';
+d.innerHTML = '<div class="pic"></div><div class="low"></div><div class="in"><h1>HOMELANCER<small>Tabletop</small></h1><nav><button class="g" data-go="play/">Board game' + line(kept.board) + '</button><button data-go="campaign/play/">Campaign' + line(kept.camp) + '</button><button data-go="print/play/">Print Play<small>Free cards to print at home</small></button><button data-go="">Explore the board</button></nav></div>';
 d.addEventListener('close', () => { try { sessionStorage.setItem(KEY, 1); } catch (e) {} d.remove(); });
 d.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const to = new URL(base + b.dataset.go), at = path.replace(/index\.html$/, ''); d.close(); if (to.pathname !== at) location.href = to.href; else if (again) again(); });
 document.body.append(d); d.tabIndex = -1; d.setAttribute("autofocus", ""); d.style.outline = "none"; d.showModal(); d.focus();
