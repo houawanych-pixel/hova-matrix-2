@@ -1,6 +1,6 @@
 # Hova Matrix 2
 
-Homelancer Tabletop: the board game and the solo campaign. Live at https://houawanych-pixel.github.io/hova-matrix-2/
+The Hova Matrix Tower, a 3D walk-through (`tower/`, built from the hova-matrix-tower repo), and Homelancer Tabletop, the board game and the solo campaign. Live at https://houawanych-pixel.github.io/hova-matrix-2/
 
 One of the Hova Matrix sites. Each GitHub Pages site may hold about 1 GB, so the games are spread over them: hova-matrix, hova-matrix-2, hova-matrix-3, hova-matrix-4. gametapgo.com is the front door: its list opens the games from here.
 
